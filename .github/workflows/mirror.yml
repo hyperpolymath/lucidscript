@@ -18,13 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.GITLAB_MIRROR_ENABLED == 'true'
+    env:
+      GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.GITLAB_SSH_KEY != '' }}
+        if: ${{ env.GITLAB_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.GITLAB_SSH_KEY }}
 
@@ -38,13 +40,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.BITBUCKET_MIRROR_ENABLED == 'true'
+    env:
+      BITBUCKET_SSH_KEY: ${{ secrets.BITBUCKET_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.BITBUCKET_SSH_KEY != '' }}
+        if: ${{ env.BITBUCKET_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.BITBUCKET_SSH_KEY }}
 
@@ -58,13 +62,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.CODEBERG_MIRROR_ENABLED == 'true'
+    env:
+      CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.CODEBERG_SSH_KEY != '' }}
+        if: ${{ env.CODEBERG_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.CODEBERG_SSH_KEY }}
 
@@ -78,13 +84,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.SOURCEHUT_MIRROR_ENABLED == 'true'
+    env:
+      SOURCEHUT_SSH_KEY: ${{ secrets.SOURCEHUT_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.SOURCEHUT_SSH_KEY != '' }}
+        if: ${{ env.SOURCEHUT_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.SOURCEHUT_SSH_KEY }}
 
@@ -98,13 +106,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.DISROOT_MIRROR_ENABLED == 'true'
+    env:
+      DISROOT_SSH_KEY: ${{ secrets.DISROOT_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.DISROOT_SSH_KEY != '' }}
+        if: ${{ env.DISROOT_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.DISROOT_SSH_KEY }}
 
@@ -118,13 +128,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: vars.GITEA_MIRROR_ENABLED == 'true'
+    env:
+      GITEA_SSH_KEY: ${{ secrets.GITEA_SSH_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - uses: webfactory/ssh-agent@v0.10.0
-        if: ${{ secrets.GITEA_SSH_KEY != '' }}
+        if: ${{ env.GITEA_SSH_KEY != '' }}
         with:
           ssh-private-key: ${{ secrets.GITEA_SSH_KEY }}
 
